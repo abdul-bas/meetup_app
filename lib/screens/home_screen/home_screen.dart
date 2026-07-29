@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:meetup_app/controller/home_screen_controller.dart';
 import 'package:meetup_app/core/theme/app_colors.dart';
 import 'package:meetup_app/widgets/home/carousel_slider.dart';
 import 'package:meetup_app/widgets/home/home_screen_label.dart';
@@ -72,14 +73,20 @@ class HomeScreen extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 padding: EdgeInsets.symmetric(horizontal: 18),
                 shrinkWrap: true,
-                itemCount: 5,
+                itemCount: HomeScreenController.meetUps.length,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 10,
                   crossAxisSpacing: 10,
                   mainAxisExtent: 225,
                 ),
-                itemBuilder: (context, index) => Container(color: Colors.red),
+               itemBuilder: (context, index) => ClipRRect(
+  borderRadius: BorderRadius.circular(12),
+  child: Image.asset(
+   HomeScreenController.meetUps[index]['image'],
+    fit: BoxFit.cover,
+  ),
+),
               ),
             ],
           ),
